@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UP._01._01.Pages;
 
 namespace UP._01._01
 {
@@ -23,6 +24,7 @@ namespace UP._01._01
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new AuthPage());
         }
     }
 }
