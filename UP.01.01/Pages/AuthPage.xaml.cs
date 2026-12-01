@@ -24,5 +24,31 @@ namespace UP._01._01.Pages
         {
             InitializeComponent();
         }
+
+        private void ButtonAuth_Click(object sender, RoutedEventArgs e)
+        {
+            string login = txtLogin.Text.Trim();
+            string password = txtPassword.Password;
+
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
+            {
+                Message.MessageHelper.ShowError("Заполните все поля!");
+                return;
+            }
+            var human = Core.Context.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
+            if (human == null)
+            {
+                Message.MessageHelper.ShowError("Неверный логин или пароль!");
+                return;
+            }
+
+            UserData.users = human;
+            NavigationService.Navigate(new CatalogPage());
+        }
+
+        private void ButtonTovar_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new CatalogPage());
+        }
     }
 }

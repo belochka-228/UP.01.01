@@ -20,6 +20,7 @@ namespace UP._01._01
             this.OrderItems = new HashSet<OrderItems>();
         }
     
+        public int IDProduct { get; set; }
         public string Article { get; set; }
         public string ProductName { get; set; }
         public int UnitID { get; set; }

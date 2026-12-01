@@ -14,8 +14,9 @@ namespace UP._01._01
     
     public partial class OrderItems
     {
+        public int ID { get; set; }
         public int OrderID { get; set; }
-        public string Article { get; set; }
+        public int IDProduct { get; set; }
         public int Quantity { get; set; }
     
         public virtual Orders Orders { get; set; }

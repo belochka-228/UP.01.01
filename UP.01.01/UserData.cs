@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace UP._01._01
 {
     public static class UserData
-    {
-        public static Users Users { get; set; }
+    { 
+        public static Users users { get; set; }
     }
 }
