@@ -33,40 +33,23 @@ namespace UP._01._01
             {
                 txtFIO.Text = string.Empty;
                 BtnExit.Visibility = Visibility.Collapsed;
-                if (e.Content is AuthPage)
-                {
-                    btn_Back.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    btn_Back.Visibility = Visibility.Visible;
-                }
             }
             else
             {
                 txtFIO.Text = UserData.users.FullName;
                 BtnExit.Visibility = Visibility.Visible;
+            }
+            if (MainFrame.CanGoBack && !(e.Content is AuthPage))
+            {
+                btn_Back.Visibility = Visibility.Visible;
+            }
+            else
+            {
                 btn_Back.Visibility = Visibility.Collapsed;
             }
             if (e.Content is Page page)
             {
-                string title = "";
-                switch (page.GetType().Name)
-                {
-                    case "AuthPage":
-                        title = "Авторизация";
-                        break;
-                    case "CatalogPage":
-                        title = "Каталог товаров";
-                        break;
-                    case "OrderPage":
-                        title = "Выбор ресторана";
-                        break;
-                    case "_4HallPage":
-                        title = "Выбор зала";
-                        break;
-                }
-                txtTitle.Text = title;
+                Title = page.Title;
             }
         }
         private void BtnBackLogin_Click(object sender, RoutedEventArgs e)

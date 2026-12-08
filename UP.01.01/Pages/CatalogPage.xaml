@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:UP._01._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="CatalogPage">
+      Title="Каталог товаров">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -39,7 +39,7 @@
                                 <ColumnDefinition Width="60"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" >
-                                <Image Source="{Binding ImagePath}" Width="200" Height="200" Stretch="Uniform"/>
+                                <Image Source="{Binding CoverPath}" Width="200" Height="200" Stretch="Uniform"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10">
                                 <StackPanel Orientation="Horizontal">
@@ -51,7 +51,8 @@
                                 <TextBlock Text="{Binding Manufacturers.ManufacturerName, StringFormat=Производитель: {0}}"/>
                                 <TextBlock Text="{Binding Suppliers.SupplierName, StringFormat=Поставщик: {0}}"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}" Foreground="Red"
+                                    <TextBlock Text="Цена: "/>
+                                    <TextBlock Text="{Binding Price}" Foreground="Red"
                                                TextDecorations="Strikethrough"
                                                Loaded="OldPrice_Loaded"/>
                                     <TextBlock Foreground="Black"

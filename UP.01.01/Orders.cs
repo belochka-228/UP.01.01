@@ -21,12 +21,13 @@ namespace UP._01._01
         }
     
         public int OrderID { get; set; }
-        public Nullable<System.DateTime> OrderDate { get; set; }
+        public System.DateTime OrderDate { get; set; }
         public System.DateTime DeliveryDate { get; set; }
         public int PickupPointID { get; set; }
         public int UserID { get; set; }
         public int PickupCode { get; set; }
         public int StatusID { get; set; }
+        public string Article { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderItems> OrderItems { get; set; }

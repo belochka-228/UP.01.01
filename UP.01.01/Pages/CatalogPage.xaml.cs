@@ -14,6 +14,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using UP._01._01;
+using UP._01._01.Windows;
 
 namespace UP._01._01.Pages
 {
@@ -39,6 +40,8 @@ namespace UP._01._01.Pages
             if (UserData.users == null)
             {
                 FilterPanel.Visibility = Visibility.Collapsed;
+                TovarPanel.Visibility = Visibility.Collapsed; 
+                btnOrder.Visibility = Visibility.Collapsed;
                 return;
             }
 
@@ -74,42 +77,48 @@ namespace UP._01._01.Pages
         }
         public void ApplyFilter()
         {
-            //IEnumerable<Products> filteredList = _allProducts;
+            IEnumerable<Products> filteredList = _allProducts;
 
-            //if (!string.IsNullOrWhiteSpace(Source))
-            //{
-            //    string[] SearceWords = Source.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            //    filteredList = filteredList.Where(p =>
-            //    {
-            //        string combinedText = $"{p.ProductName} {p.Units.UnitName} {p.Suppliers.SupplierName} {p.Manufacturers.ManufacturerName} ".ToLower() +
-            //        $"{p.Categories.CategoryName} {p.Description} ".ToLower();
-            //        return SearceWords.All(word => combinedText.Contains(word));
-            //    });
-            //}
-            //if (!string.IsNullOrWhiteSpace(Sort))
-            //{
-            //    switch (Sort)
-            //    {
-            //        case "Цене (Возрастание)":
-            //            filteredList = filteredList.OrderBy(p => p.Price);
-            //            break;
-            //        case "Цене (Убывание)":
-            //            filteredList = filteredList.OrderByDescending(p => p.Price);
-            //            break;
-            //        case "Количеству на складе (Возрастание)":
-            //            filteredList = filteredList.OrderBy(p => p.StockQuantity);
-            //            break;
-            //        case "Количеству на складе (Убывание)":
-            //            filteredList = filteredList.OrderByDescending(p => p.StockQuantity);
-            //            break;
-            //    }
-            //}
-            //if (!string.IsNullOrWhiteSpace(Fulter))
-            //{
-            //    filteredList = filteredList.Where(p => p.Suppliers.SupplierName == Fulter);
-            //}
-            //lstTovar.ItemsSource = filteredList.ToList();
+            if (!string.IsNullOrWhiteSpace(Source))
+            {
+                string[] SearceWords = Source.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                filteredList = filteredList.Where(p =>
+                {
+                    string combinedText = $"{p.ProductName} {p.Units.UnitName} {p.Suppliers.SupplierName} {p.Manufacturers.ManufacturerName} ".ToLower() +
+                    $"{p.Categories.CategoryName} {p.Description} ".ToLower();
+                    return SearceWords.All(word => combinedText.Contains(word));
+                });
+            }
+            if (!string.IsNullOrWhiteSpace(Sort))
+            {
+                switch (Sort)
+                {
+                    case "Цене (Возрастание)":
+                        filteredList = filteredList.OrderBy(p => p.Price);
+                        break;
+                    case "Цене (Убывание)":
+                        filteredList = filteredList.OrderByDescending(p => p.Price);
+                        break;
+                    case "Количеству на складе (Возрастание)":
+                        filteredList = filteredList.OrderBy(p => p.StockQuantity);
+                        break;
+                    case "Количеству на складе (Убывание)":
+                        filteredList = filteredList.OrderByDescending(p => p.StockQuantity);
+                        break;
+                }
+            }
+            if (!string.IsNullOrWhiteSpace(Fulter))
+            {
+                filteredList = filteredList.Where(p => p.Suppliers.SupplierName == Fulter);
+            }
+            lstTovar.ItemsSource = filteredList.ToList();
         }
+        /// <summary>
+        /// Обрабатывает событие загрузки элемента Border и устанавливает цвет его фона 
+        /// в зависимости от наличия товара и размера скидки.
+        /// </summary>
+        /// <param name="sender">Источник события</param>
+        /// <param name="e">Данные события маршрутизации</param>
         private void ItemBorder_Loaded(object sender, RoutedEventArgs e)
         {
             var border = sender as Border;
@@ -119,7 +128,7 @@ namespace UP._01._01.Pages
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
             }
-            else if (p.Discount > 17)
+            else if (p.Discount > 15)
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2E8B57"));
             }
@@ -176,10 +185,10 @@ namespace UP._01._01.Pages
 
         private void ButtonAddProduct_Click(object sender, RoutedEventArgs e)
         {
-            //var crudProduct = new CrudProduct(null);
-            //crudProduct.ShowDialog();
+            var crudProduct = new CrudProduct(null);
+            crudProduct.ShowDialog();
 
-            //LoadData();
+            LoadData();
         }
 
         private void ButtonDeleteProduct_Click(object sender, RoutedEventArgs e)
@@ -214,15 +223,15 @@ namespace UP._01._01.Pages
             var selectedTovar = lstTovar.SelectedItem as Products;
             if (selectedTovar != null)
             {
-                //var crudProduct = new CrudProduct(selectedTovar);
-                //crudProduct.ShowDialog();
-                //LoadData();
+                var crudProduct = new CrudProduct(selectedTovar);
+                crudProduct.ShowDialog();
+                LoadData();
             }
         }
 
         private void BtnOrders_Click(object sender, RoutedEventArgs e)
         {
-            //NavigationService.Navigate(new OrdersPage());
+            NavigationService.Navigate(new OrderPage());
         }
     }
 }
