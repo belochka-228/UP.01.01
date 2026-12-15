@@ -7,7 +7,7 @@
         Icon="/Images/Icon.JPG"
         mc:Ignorable="d"
         Background="{StaticResource BrushMainBackground}"
-        FontFamily="{StaticResource FontArial}"
+        FontFamily="{StaticResource FontTime}"
         Title="Авторизация" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
