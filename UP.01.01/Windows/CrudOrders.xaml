@@ -5,6 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP._01._01.Windows"
         mc:Ignorable="d"
+        FontFamily="{StaticResource FontTime}"
+        Background="{StaticResource BrushSecondaryBackground}"
         Title="CrudOrders" Height="450" Width="800">
     <Grid Margin="20">
         <Border Width="500">

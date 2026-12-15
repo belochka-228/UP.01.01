@@ -39,7 +39,15 @@ namespace UP._01._01
                 txtFIO.Text = UserData.users.FullName;
                 BtnExit.Visibility = Visibility.Visible;
             }
-            if (MainFrame.CanGoBack && !(e.Content is AuthPage))
+            if (UserData.users != null && e.Content is CatalogPage)
+            {
+                btn_Back.Visibility = Visibility.Collapsed;
+            }
+            else if (e.Content is AuthPage)
+            {
+                btn_Back.Visibility = Visibility.Collapsed;
+            }
+            else if (MainFrame.CanGoBack)
             {
                 btn_Back.Visibility = Visibility.Visible;
             }

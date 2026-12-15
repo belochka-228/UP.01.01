@@ -10,7 +10,7 @@
     <SolidColorBrush x:Key="BrushAccent" Color="{StaticResource ColorAccent}"/>
     <SolidColorBrush x:Key="BrushDiscount" Color="{StaticResource ColorDiscount}"/>
 
-    <FontFamily x:Key="FontArial">Arial</FontFamily>
+    <FontFamily x:Key="FontTime">Times New Roman</FontFamily>
 
     <Style TargetType="TextBlock">
         <Setter Property="TextWrapping" Value="Wrap"/>
